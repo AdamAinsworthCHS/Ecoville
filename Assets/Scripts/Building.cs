@@ -5,6 +5,7 @@ public class Building : MonoBehaviour
     [Header("Building Placement")]
     public bool placed;
     public bool canBePlaced;
+    private int gridSnap;
     private Vector2 trueMousePos;
     private GameController gameController;
 
@@ -17,6 +18,7 @@ public class Building : MonoBehaviour
         placed = false;
         canBePlaced = true;
         gameController = GameObject.Find("GameController").GetComponent<GameController>();
+        gridSnap = 1;
     }
 
     // Update is called once per frame
@@ -34,7 +36,7 @@ public class Building : MonoBehaviour
         if (placed == false)
         {
             trueMousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            transform.position = trueMousePos;
+            transform.position = new Vector2 (Mathf.Round(trueMousePos.x / gridSnap) * gridSnap, Mathf.Round(trueMousePos.y / gridSnap) * gridSnap);
             if (Input.GetMouseButtonDown(0))
             {
                 if (canBePlaced == true)
