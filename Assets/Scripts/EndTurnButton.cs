@@ -52,10 +52,6 @@ public class EndTurnButton : MonoBehaviour
         {
             Debug.Log("No random event this turn.");
         }
-
-        
-
-        
     }
 
     void RandomEventYesNo()
@@ -66,8 +62,6 @@ public class EndTurnButton : MonoBehaviour
         { 
             
         }
-        
-        
     }
 
     void RandomEvent()
@@ -88,15 +82,16 @@ public class EndTurnButton : MonoBehaviour
         {
             gameController.enviroscore += 5;
             Debug.Log("A new policy has been implemented! You gain 5 enviroscore.");
-        } else if (randomEvent == 3)
+        } 
+        else if (randomEvent == 3)
         {
             gameController.enviroscore -= 5;
             Debug.Log("A new policy has been implemented! You lose 5 enviroscore.");
-        } else
+        } 
+        else
         {
             gameController.enviroscore += 15;
             Debug.Log("A new renewable energy source has been discovered! You gain 15 enviroscore.");
-
-
         }
     }
+}
