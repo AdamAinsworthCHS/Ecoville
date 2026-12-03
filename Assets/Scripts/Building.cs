@@ -5,6 +5,7 @@ public class Building : MonoBehaviour
     [Header("Building Placement")]
     public bool placed;
     public bool canBePlaced;
+    public bool prePlaced;
     private int gridSnap;
     private Vector2 trueMousePos;
     private GameController gameController;
@@ -15,8 +16,16 @@ public class Building : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        placed = false;
-        canBePlaced = true;
+        if (prePlaced == false)
+        {
+            placed = false;
+            canBePlaced = true;
+        }
+        else
+        {
+            placed = true;
+            canBePlaced = false;
+        }
         gameController = GameObject.Find("GameController").GetComponent<GameController>();
         gridSnap = 1;
     }
