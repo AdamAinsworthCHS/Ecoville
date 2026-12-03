@@ -23,7 +23,7 @@ public class BuildingButton : MonoBehaviour
     void TaskOnClick()
     {
         //when pressed make the building
-        if (gameController.placingBuilding == false)
+        if (gameController.uiPause == false)
         {
             if (gameController.actions > 0)
             {
@@ -31,7 +31,7 @@ public class BuildingButton : MonoBehaviour
                 {
                     gameController.actions -= 1;
                     gameController.money -= building.GetComponent<Building>().cost;
-                    gameController.placingBuilding = true;
+                    gameController.uiPause = true;
                     Instantiate(building);
                 }
             }

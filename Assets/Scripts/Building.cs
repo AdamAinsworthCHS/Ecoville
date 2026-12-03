@@ -43,7 +43,7 @@ public class Building : MonoBehaviour
                 {
                     placed = true;
                     this.GetComponent<SpriteRenderer>().color = Color.white;
-                    gameController.placingBuilding = false;
+                    gameController.uiPause = false;
                     gameController.enviroscoreGain += enviroscore;
                 }
             }

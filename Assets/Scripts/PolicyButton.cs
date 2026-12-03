@@ -25,28 +25,31 @@ public class PolicyButton : MonoBehaviour
     void TaskOnClick()
     {
         //when pressed implement policy
-        if (gameController.actions > 0)
+        if (gameController.uiPause == false)
         {
-            if (
-            policy.revenueCost <= gameController.revenue &&
-            policy.moneyCost <= gameController.money &&
-            policy.politicalPowerCost <= gameController.politicalPower &&
-            policy.enviroscoreCost <= gameController.enviroscore &&
-            policy.enviroscoreGrowthCost <= gameController.enviroscoreGain
-            )
+            if (gameController.actions > 0)
             {
-                gameController.actions -= 1;
-                gameController.revenue -= policy.revenueCost;
-                gameController.money -= policy.moneyCost;
-                gameController.politicalPower -= policy.politicalPowerCost;
-                gameController.enviroscore -= policy.enviroscoreCost;
-                gameController.enviroscoreGain -= policy.enviroscoreGrowthCost;
+                if (
+                policy.revenueCost <= gameController.revenue &&
+                policy.moneyCost <= gameController.money &&
+                policy.politicalPowerCost <= gameController.politicalPower &&
+                policy.enviroscoreCost <= gameController.enviroscore &&
+                policy.enviroscoreGrowthCost <= gameController.enviroscoreGain
+                )
+                {
+                    gameController.actions -= 1;
+                    gameController.revenue -= policy.revenueCost;
+                    gameController.money -= policy.moneyCost;
+                    gameController.politicalPower -= policy.politicalPowerCost;
+                    gameController.enviroscore -= policy.enviroscoreCost;
+                    gameController.enviroscoreGain -= policy.enviroscoreGrowthCost;
 
-                gameController.revenue += policy.revenueGain;
-                gameController.money += policy.moneyGain;
-                gameController.politicalPower += policy.politicalPowerGain;
-                gameController.enviroscore += policy.enviroscoreGain;
-                gameController.enviroscoreGain += policy.enviroscoreGrowthGain;
+                    gameController.revenue += policy.revenueGain;
+                    gameController.money += policy.moneyGain;
+                    gameController.politicalPower += policy.politicalPowerGain;
+                    gameController.enviroscore += policy.enviroscoreGain;
+                    gameController.enviroscoreGain += policy.enviroscoreGrowthGain;
+                }
             }
         }
     }

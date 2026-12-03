@@ -13,12 +13,12 @@ public class GameController : MonoBehaviour
     public int revenue;
 
     [Header("Game Handling Variables")]
-    public bool placingBuilding;
+    public bool uiPause;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        placingBuilding = false;
+        uiPause = false;
         enviroscore = 0f;
     }
 
